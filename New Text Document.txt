@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Booking Cars Of Sri Lanka - Explore Heritage Sites</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Arial', sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background-color: #f4f4f4;
+        }
+        
+        header {
+            background: linear-gradient(135deg, #2c3e50, #3498db);
+            color: white;
+            padding: 1rem 0;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+        
+        .logo {
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: #fff;
+        }
+        
+        .contact-info {
+            font-size: 1.1rem;
+            background: #e74c3c;
+            padding: 0.5rem 1rem;
+            border-radius: 25px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+        }
+        
+        .hero {
+            background: url('https://images.unsplash.com/photo-1578662996442-48f60103fc96?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1920&q=80') no-repeat center center/cover;
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: white;
+            position: relative;
+        }
+        
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0,0,0,0.5);
+        }
+        
+        .hero-content {
+            position: relative;
+            z-index: 1;
+        }
+        
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1rem;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.7);
+        }
+        
+        .hero p {
+            font-size: 1.3rem;
+            margin-bottom: 2rem;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.7);
+        }
+        
+        .cta-button {
+            display: inline-block;
+            background: #e74c3c;
+            color: white;
+            padding: 1rem 2rem;
+            text-decoration: none;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(231, 76, 60, 0.3);
+        }
+        
+        .cta-button:hover {
+            background: #c0392b;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(231, 76, 60, 0.4);
+        }
+        
+        .services {
+            padding: 5rem 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .services h2 {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 3rem;
+            color: #2c3e50;
+        }
+        
+        .service-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-bottom: 4rem;
+        }
+        
+        .service-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease;
+            text-align: center;
+        }
+        
+        .service-card:hover {
+            transform: translateY(-10px);
+        }
+        
+        .service-card h3 {
+            color: #2c3e50;
+            margin-bottom: 1rem;
+            font-size: 1.5rem;
+        }
+        
+        .heritage-section {
+            background: white;
+            padding: 5rem 2rem;
+        }
+        
+        .heritage-container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .heritage-section h2 {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            color: #2c3e50;
+        }
+        
+        .heritage-section .subtitle {
+            text-align: center;
+            font-size: 1.2rem;
+            color: #7f8c8d;
+            margin-bottom: 3rem;
+        }
+        
+        .heritage-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+        }
+        
+        .heritage-card {
+            background: #f8f9fa;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease;
+        }
+        
+        .heritage-card:hover {
+            transform: scale(1.05);
+        }
+        
+        .heritage-card img {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+        }
+        
+        .heritage-content {
+            padding: 1.5rem;
+        }
+        
+        .heritage-content h3 {
+            color: #2c3e50;
+            margin-bottom: 1rem;
+            font-size: 1.4rem;
+        }
+        
+        .heritage-content p {
+            color: #7f8c8d;
+            line-height: 1.6;
+        }
+        
+        .booking-section {
+            background: linear-gradient(135deg, #3498db, #2c3e50);
+            color: white;
+            padding: 4rem 2rem;
+            text-align: center;
+        }
+        
+        .booking-section h2 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+        
+        .booking-section p {
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+        }
+        
+        .phone-highlight {
+            font-size: 2rem;
+            background: #e74c3c;
+            padding: 1rem 2rem;
+            border-radius: 50px;
+            display: inline-block;
+            margin: 1rem 0;
+            box-shadow: 0 4px 15px rgba(231, 76, 60, 0.3);
+        }
+        
+        footer {
+            background: #2c3e50;
+            color: white;
+            text-align: center;
+            padding: 2rem;
+        }
+        
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+            
+            .hero p {
+                font-size: 1.1rem;
+            }
+            
+            nav {
+                flex-direction: column;
+                gap: 1rem;
+            }
+            
+            .heritage-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav>
+            <div class="logo">🏛️ Booking Cars Of Sri Lanka</div>
+            <div class="contact-info">
+                📞 Call: 077663380
+            </div>
+        </nav>
+    </header>
+
+    <section class="hero">
+        <div class="hero-content">
+            <h1>Explore Sri Lanka's World Heritage Sites</h1>
+            <p>Reliable car rental service to discover the cultural treasures of Sri Lanka</p>
+            <a href="#booking" class="cta-button">Book Your Journey Today</a>
+        </div>
+    </section>
+
+    <section class="services">
+        <h2>Our Services</h2>
+        <div class="service-grid">
+            <div class="service-card">
+                <h3>🚗 Self-Drive Cars</h3>
+                <p>Explore Sri Lanka at your own pace with our well-maintained fleet of vehicles</p>
+            </div>
+            <div class="service-card">
+                <h3>👨‍✈️ Chauffeur Service</h3>
+                <p>Professional drivers who know the heritage sites inside and out</p>
+            </div>
+            <div class="service-card">
+                <h3>🏛️ Heritage Tours</h3>
+                <p>Customized packages to visit all UNESCO World Heritage Sites</p>
+            </div>
+            <div class="service-card">
+                <h3>📍 GPS Navigation</h3>
+                <p>Never get lost with our advanced GPS systems and local guidance</p>
+            </div>
+            <div class="service-card">
+                <h3>🛡️ Insurance Coverage</h3>
+                <p>Comprehensive insurance for your peace of mind during travels</p>
+            </div>
+            <div class="service-card">
+                <h3>🕐 24/7 Support</h3>
+                <p>Round-the-clock assistance throughout your journey</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="heritage-section">
+        <div class="heritage-container">
+            <h2>Sri Lanka's UNESCO World Heritage Sites</h2>
+            <p class="subtitle">Discover the cultural triangle and beyond with our reliable car service</p>
+            
+            <div class="heritage-grid">
+                <div class="heritage-card">
+                    <img src="https://images.unsplash.com/photo-1578662996442-48f60103fc96?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Sigiriya Rock Fortress">
+                    <div class="heritage-content">
+                        <h3>Sigiriya Rock Fortress</h3>
+                        <p>The magnificent 5th-century rock fortress rising 200 meters above the plains. Climb the 1,200 steps to witness ancient frescoes and the ruins of King Kashyapa's palace.</p>
+                    </div>
+                </div>
+                
+                <div class="heritage-card">
+                    <img src="https://images.unsplash.com/photo-1583394838336-acd977736f90?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Dambulla Cave Temple">
+                    <div class="heritage-content">
+                        <h3>Dambulla Cave Temple</h3>
+                        <p>Sri Lanka's largest and best-preserved temple complex with over 150 golden Buddha statues and intricate murals spanning five main caves carved into granite.</p>
+                    </div>
+                </div>
+                
+                <div class="heritage-card">
+                    <img src="https://images.unsplash.com/photo-1571115764595-644a1f56a55c?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Galle Fort">
+                    <div class="heritage-content">
+                        <h3>Old Town of Galle</h3>
+                        <p>A fortified city built by the Portuguese and expanded by the Dutch. Walk through cobblestone streets, Dutch churches, and enjoy stunning sunset views from the fortress walls.</p>
+                    </div>
+                </div>
+                
+                <div class="heritage-card">
+                    <img src="https://images.unsplash.com/photo-1609137144813-7d9921338f24?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Anuradhapura">
+                    <div class="heritage-content">
+                        <h3>Sacred City of Anuradhapura</h3>
+                        <p>The first ancient capital of Sri Lanka, featuring enormous stupas like Ruwanwelisaya, the sacred Sri Maha Bodhi tree, and sprawling temple ruins covering 16 square miles.</p>
+                    </div>
+                </div>
+                
+                <div class="heritage-card">
+                    <img src="https://images.unsplash.com/photo-1609137144813-7d9921338f24?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Polonnaruwa">
+                    <div class="heritage-content">
+                        <h3>Ancient City of Polonnaruwa</h3>
+                        <p>The second capital featuring the Gal Vihara's four colossal granite Buddha statues, royal palace ruins, and well-preserved 12th-century architecture.</p>
+                    </div>
+                </div>
+                
+                <div class="heritage-card">
+                    <img src="https://images.unsplash.com/photo-1589182373726-e4f658ab50f0?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Central Highlands">
+                    <div class="heritage-content">
+                        <h3>Central Highlands</h3>
+                        <p>Explore Horton Plains, Adam's Peak, and the Knuckles Conservation Forest. A biodiversity hotspot with endemic species and breathtaking mountain scenery.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="booking" class="booking-section">
+        <h2>Ready to Explore Sri Lanka's Heritage?</h2>
+        <p>Contact us today to book your reliable car rental service</p>
+        <div class="phone-highlight">📞 077663380</div>
+        <p>Available 24/7 for bookings and inquiries</p>
+        <a href="tel:+9477663380" class="cta-button">Call Now to Book</a>
+    </section>
+
+    <footer>
+        <p>&copy; 2024 Booking Cars Of Sri Lanka. All rights reserved. | Phone: +9477663380</p>
+        <p>Your trusted partner for exploring Sri Lanka's cultural heritage</p>
+    </footer>
+</body>
+</html>
